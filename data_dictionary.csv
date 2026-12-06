@@ -29,3 +29,5 @@ marijuana_past_year,mrjyr,binary,0.0
 illicit_drugs_past_year,illyr,binary,0.0
 painkiller_misuse_past_year,pnrnmyr,binary,0.0
 alcohol_onset,iralcage,ordinal,0.0
+substance_count,created (sum of 5 substance columns),numeric,0.0
+economic_hardship,created (gov_assistance + poverty + unemployed),numeric,0.0
