@@ -7,7 +7,7 @@ race_ethnicity,NEWRACE2,nominal,0.0
 marital_status,irmarit,nominal,0.0
 household_size,IRHHSIZ2,ordinal,0.0
 children_in_household,IRKI17_2,ordinal,0.0
-sexual_identity,SEXIDENT22,nominal,3.82
+sexual_identity,SEXIDENT22,nominal,7.37
 education_level,eduhighcat,ordinal,0.0
 family_income,income,ordinal,0.0
 poverty_level,POVERTY3,ordinal,0.02
