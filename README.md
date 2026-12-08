@@ -17,7 +17,8 @@ major depressive episode, and build a classification model that identifies adult
 
 - **Task:** binary classification
 - **Target:** `depression_past_year`: major depressive episode in the past year (1 = yes, 0 = no)
-- **Data after cleaning:** 45,133 adults × 30 columns (28 features, target, ID); 11.5% positive class
+- **Data after cleaning:** 45,133 adults; `clean.csv` has 30 columns (28 features, target, ID), `train.csv`/`test.csv` have 32 (+ 2 created features); 11.5% positive class
+- **Coding notes:** `sexual_identity` code 6 ("I don't know what that question means") is treated as missing; `alcohol_onset` is ordered 1 = first drink under 15 … 4 = 21+, 5 = never drank
 
 ## Dataset
 National Survey on Drug Use and Health (NSDUH) 2023, public-use file, SAMHSA.
@@ -28,7 +29,7 @@ National Survey on Drug Use and Health (NSDUH) 2023, public-use file, SAMHSA.
 The raw file because of its size (408 MB) is not in this repository. `clean.csv` is included, so notebooks 02 and 03 run without it.
 
 ## Setup
-Requirements: Python 3.10+ with `pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn` (all included in Anaconda).
+Requirements: Python 3.10+ with `pandas`, `numpy`, `matplotlib`, `seaborn`, `scipy`, `scikit-learn` (all included in Anaconda).
 
 ```bash
 git clone https://github.com/ai-naz/depression-risk-prediction.git
@@ -44,12 +45,13 @@ pd.read_stata("NSDUH_2023.dta", convert_categoricals=False).to_csv("NSDUH_2023.c
 
 ## File structure
 ```
-├── 01_data_preparation.ipynb   column selection, cleaning → clean.csv, data_dictionary.csv
-├── 02_eda_features.ipynb       EDA, train/test split, new features, feature selection → train.csv, test.csv
+├── 01_data_preparation.ipynb   column selection, cleaning, 2 new features, train/test split → clean.csv, data_dictionary.csv, train.csv, test.csv
+├── 02_eda_features.ipynb       EDA, statistical tests, feature selection, PCA → selected_features.csv
 ├── 03_modeling.ipynb           baseline, models, tuning, evaluation
 ├── clean.csv                   cleaned dataset
 ├── data_dictionary.csv         column names, original NSDUH names, types, % missing
 ├── train.csv / test.csv        stratified 80/20 split (random_state = 42)
+├── selected_features.csv       27 features kept by notebook 02
 ├── README.md
 └── .gitignore                  excludes the raw NSDUH file
 ```
